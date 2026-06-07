@@ -1,0 +1,85 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: younger-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/younger_server?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password: aoyu
+  devtools:
+    restart:
+      enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 2000
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 339983216@qq.com
+    password: whelhgjpovhqcadc
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 1000MB
+knife4j:
+  enable: true
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+aj:
+  captcha:
+    jigsaw: classpath:images/jigsaw
+    pic-click: classpath:images/pic-click
+    cache-type: redis
+    type: default
+    water-mark: ''
+    slip-offset: 5
+    aes-status: true
+    interference-options: 2
+    history-data-clear-enable: false
+    req-frequency-limit-enable: false
+    req-get-lock-limit: 5
+    req-get-lock-seconds: 360
+    req-get-minute-limit: 30
+    req-check-minute-limit: 70
+    req-verify-minute-limit: 80
+
+jwt:
+  secret: 32565153813399832160925@bitsetupcreatebyaoyuopfdsjklsdfjsllfdjkfsdfaljhkdsfdsfsd
+  expiration: 7d
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: bit-setup
+  secure: false
+
+ip:
+  ip_platform: https://whois.pconline.com.cn/ipJson.jsp
