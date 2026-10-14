@@ -1,4 +1,6 @@
-# Younger系统数据库设计文档 
+# Younger系统数据库设计文档
+
+> **校正记录（2026-10-14）**：本文档已按 Flyway 迁移脚本（`db/migration/V1~V10`）校正表数量与结构描述，主要变化：`user_auth` 改为多登录方式模型、`resource` 新增 `sellable`、会员身份改由 `membership_order` 区间判定、视频模块新增课程三表。**如与迁移脚本不一致，以脚本为准。** 
 
 ## 一、设计目标与核心理念
 
@@ -20,7 +22,7 @@
 
 ## 二、数据库整体架构
 
-### 2.1 模块与表统计（共49张表）
+### 2.1 模块与表统计（共52张表）
 
 | 模块 | 表数量 | 主要表名 |
 |------|--------|----------|
@@ -28,9 +30,9 @@
 | 权限控制 | 4 | `role`, `permission`, `user_role_rel`, `role_permission_rel` |
 | 资源与交易 | 7 | `resource`, `user_resource`, `resource_permission`, `membership_plan`, `membership_order`, `resource_order`, `resource_order_item` |
 | 通用文件实体 | 4 | `file_image`, `file_document`, `file_app`, `file_video` |
-| 资讯模块 | 9 | `news`, `news_category`, `news_tag`, `news_tag_rel`, `news_image_rel`, `news_document_rel`, `news_comment`, `news_comment_image_rel` |
+| 资讯模块 | 8 | `news`, `news_category`, `news_tag`, `news_tag_rel`, `news_image_rel`, `news_document_rel`, `news_comment`, `news_comment_image_rel` |
 | 应用模块 | 9 | `app`, `app_category`, `app_tag`, `app_tag_rel`, `app_banner`, `app_pictorial`, `app_pictorial_image_rel`, `app_file_rel`, `app_document_rel` |
-| 视频模块 | 9 | `video`, `video_category`, `video_tag`, `video_tag_rel`, `video_cover_image_rel`, `video_file_rel`, `video_document_rel`, `video_comment`, `video_comment_image_rel` |
+| 视频模块 | 12 | `video`, `video_category`, `video_tag`, `video_tag_rel`, `video_cover_image_rel`, `video_file_rel`, `video_document_rel`, `video_comment`, `video_comment_image_rel`, `video_course`, `video_chapter`, `video_course_item` |
 | 网站工具 | 6 | `web`, `web_category`, `web_tag`, `web_tag_rel`, `web_image_rel`, `web_document_rel` |
 
 ### 2.2 整体系统结构图 (Mermaid)
@@ -143,8 +145,13 @@ graph TB
 **表**：`user_profile`（用户元信息）、`user_auth`（认证信息）
 
 - `user_profile` 仅存储展示类信息（昵称、头像、简介等），与权限无关。
-- `user_auth` 存储登录凭据、会员到期时间 `member_expire_time`、账号状态（禁用/注销）。会员到期时间放在此处是因为鉴权时一次查询即可获取，性能更优。
-- 会员身份通过 `user_auth.member_expire_time` 与当前时间比较判断，同时配合 `user_role_rel` 中的 `ROLE_MEMBER` 角色实现功能权限。
+- `user_auth` 采用**多登录方式模型**，一条记录 = 一种登录方式，`provider + identifier` 联合唯一（`uk_provider_identifier`）：
+  - `provider`：登录方式，`LOCAL`（用户名密码）、`WECHAT`（微信）、`PHONE`（手机验证码）等
+  - `identifier`：登录标识（用户名/邮箱/手机号/openid）
+  - `credential`：凭证，`LOCAL` 存密码哈希，第三方登录为空
+  - `union_id`：微信 unionid，用于多端账号统一；`extra`：第三方原始信息 JSON
+- 同一个 `user_profile` 可对应多条 `user_auth`（如同时绑定微信和手机号），登录时按 `provider + identifier` 定位记录。
+- **会员身份不冗余在用户表上**：会员有效性由 `membership_order` 的生效区间判定（见 3.3），`user_role_rel` 中的 `ROLE_MEMBER` 角色仅作为可选的功能角色。
 
 ### 3.2 RBAC 权限控制
 **表**：`role`、`permission`、`user_role_rel`、`role_permission_rel`
@@ -156,7 +163,7 @@ graph TB
 ### 3.3 统一资源主表与交易系统
 **核心表**：`resource`、`user_resource`、`resource_permission`、订单表、会员表
 
-- **`resource`**：所有可售卖内容的聚合根，存储付费类型（`FREE/PAID/VIP`）、价格、限时免费区间等。业务表（`news`, `app`, `video`, `web`）通过 `resource_id` 一对一关联，各自只关心专属字段。
+- **`resource`**：所有可售卖内容的聚合根，存储付费类型（`FREE/PAID/VIP`）、`sellable`（是否可单独付费：0 表示只能随组合/课程整体购买）、价格、限时免费区间等。业务表（`news`, `app`, `video`, `web`, `video_course`）通过 `resource_id` 一对一关联，各自只关心专属字段。
 - **`user_resource`**：用户已购资源记录，用于鉴权时的快速查询（“是否有权访问该资源”），与订单表职责分离。
 - **`resource_permission`**：支持对用户或角色授予特定资源的特定操作（如 `USE`, `MANAGE`），可用于管理后台按钮级控制。
 - **订单与会员**：资源订单 (`resource_order` + `resource_order_item`) 记录购买流水；会员订单 (`membership_order`) 记录会员套餐购买记录；`membership_plan` 管理会员套餐动态价格。
@@ -164,7 +171,7 @@ graph TB
 **访问控制决策流程**（业务代码）：
 1. 资源类型为 `FREE` → 登录即放行。
 2. 查询 `user_resource` 是否存在购买记录且未过期。
-3. 检查用户是否有效会员（`member_expire_time > NOW()`）且资源类型为 `PAID` 或 `VIP`。
+3. 检查用户是否有效会员：存在 `membership_order` 记录 `status=1` 且当前时间在 `start_time ~ end_time` 区间内，且资源类型为 `PAID` 或 `VIP`。会员校验结果建议缓存（Redis 或登录态中），避免每次请求都查订单表；若后续需要高频判断，可加冗余字段（注意需用新迁移脚本添加）。
 4. 检查资源是否处于限时免费时段 (`free_start_time <= NOW() <= free_end_time`)。
 5. 以上都不满足则拒绝访问。
 
@@ -184,7 +191,14 @@ graph TB
 - `news_document_rel` 文档关联（存储 Markdown 正文等）
 - `news_comment` + `news_comment_image_rel` 评论体系（支持楼中楼、点赞踩）
 
-应用、视频、网站工具模块也完全遵循此模式，仅在具体特性字段上有所差异。
+应用、网站工具模块也完全遵循此模式，仅在具体特性字段上有所差异。
+
+视频模块在此模式之外额外包含**课程体系**（3 张表）：
+
+- `video_course`：课程主表，自带 `resource_id` 承载**整课收费**（购买课程 = 购买该 resource）
+- `video_chapter`：章节表，`course_id + sort_order` 排序
+- `video_course_item`：章节视频关联表，`access_type` 控制课程内访问策略（`INHERIT` 继承课程 / `FREE` 免费 / `PAID` 单独收费（配 `price`）/ `VIP` 会员免费）
+- `video` 表另新增 `trial_seconds` 字段，支持"前 N 秒免费试看"
 
 ---
 
@@ -249,7 +263,50 @@ graph TB
 
 ---
 
-## 七、快速上手路径
+## 七、Flyway 数据库版本管理
+
+自当前版本起，所有表结构变更统一由 Flyway 管理，不再手工执行 SQL。
+
+### 7.1 目录与命名规范
+
+- 脚本目录：`src/main/resources/db/migration/`，按业务模块分子目录存放（Flyway 会递归扫描子目录，`locations` 无需额外配置）
+- 命名规范：`V<主版本>.<次版本>.<顺延号>__<描述>.sql`，如 `V1.1.1__add_user_login_log.sql`
+- 版本段含义：
+  - **主版本**：重大结构调整时才升（当前为 1，不轻易动）
+  - **次版本**：一批变更的批次号，如 1.1 表示第一批变更
+  - **第三段**：批次内逐个顺延，每加一个迁移脚本 +1
+- **当前进度**：初始结构为 `1.0.0 ~ 1.0.9`；下一次变更从 `V1.1.1` 开始，之后 `V1.1.2`、`V1.1.3` …同一批变更做完，下一批从 `V1.2.1` 开始
+- 已应用过的脚本禁止修改（校验和不一致会启动失败），需要调整时新增脚本；执行顺序由版本号数值决定，与目录名无关
+
+### 7.2 已有脚本（初始结构，共 52 张表）
+
+| 脚本 | 内容 |
+|------|------|
+| `common/V1.0.0__file_tables.sql` | 通用文件实体表（4 张） |
+| `common/V1.0.1__resource_tables.sql` | 资源与订单表（5 张） |
+| `system/V1.0.2__rbac.sql` | RBAC 权限体系（4 张） |
+| `user/V1.0.3__user_profile.sql` | 用户元信息表（1 张） |
+| `user/V1.0.4__user_auth.sql` | 用户认证表（1 张） |
+| `user/V1.0.5__membership.sql` | 会员套餐与订单（2 张） |
+| `app/V1.0.6__app.sql` | 应用模块（9 张） |
+| `news/V1.0.7__news.sql` | 资讯模块（8 张） |
+| `video/V1.0.8__video.sql` | 视频模块（12 张，含课程表） |
+| `web/V1.0.9__web.sql` | 网站工具模块（6 张） |
+
+### 7.3 本地库的初始化状态
+
+- `younger` 库已由 Flyway 全量重建，`flyway_schema_history` 中 V1~V10 均为真实执行记录（旧的基线标记已随重建清除）
+- `application.yml` 仍保留 `baseline-on-migrate: true` / `baseline-version: 1`，用于应对其他环境中“库中已有表但无历史表”的情况；全新空库则从 V1 正常完整执行
+
+### 7.4 日常使用
+
+1. 新增表/字段/索引：在对应模块目录下新增 `V<n>__xxx.sql`（版本号顺延）
+2. 重启应用自动执行；执行记录查询：`SELECT * FROM flyway_schema_history;`
+3. 原 `sql/younger.sql` 与迁移脚本内容重复，仅作设计参考保留，建议后续归档
+
+---
+
+## 八、快速上手路径
 
 1. 先理解 `resource` 表：所有内容都是资源，付费属性由此表统一管理。
 2. 弄清用户权限链路：`user_profile` → `user_auth` → `user_role_rel` → `role` → `role_permission_rel` → `permission`。
@@ -259,6 +316,6 @@ graph TB
 
 ---
 
-## 八、结语
+## 九、结语
 
 本数据库设计遵循 **高内聚、低耦合** 原则，通过模式化结构、清晰的职责划分和逻辑外键策略，构建了一个稳健且易于扩展的数据基础。尽管牺牲了一定的查询直读性，但换来了长远的可维护性和性能弹性。开发者可在此基础上安心进行业务迭代，随着系统成长，这套设计依然能够从容支撑。

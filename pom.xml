@@ -59,6 +59,18 @@
             <version>${druid.version}</version>
         </dependency>
 
+        <!-- Flyway 数据库版本管理（版本由 Spring Boot 父 POM 统一管理） -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+
+        <!-- Flyway MySQL 支持（Flyway 10+ 起需单独引入数据库模块） -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+        </dependency>
+
         <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
