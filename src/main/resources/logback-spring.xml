@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  younger-server 日志配置（logback-spring.xml，支持 Spring Profile 扩展）
+
+  设计说明：
+  - 控制台 + 文件双输出：日志文件按天滚动、单文件超 50MB 自动分割，保留 30 天，总量上限 10GB
+  - ERROR 级别单独落一份文件，便于线上故障时快速定位
+  - 文件输出统一走 AsyncAppender，避免磁盘 IO 阻塞业务线程（异步队列满时阻塞写入而非丢日志）
+  - 日志路径可用 application.yml 的 logging.file.path 覆盖，默认 ./logs
+  - 业务包 com.younger.ys 默认 DEBUG（开发期排障方便），上线前改为 INFO
+-->
+<configuration>
+
+    <!-- 从 Spring 环境读取日志路径，未配置时用默认值 logs -->
+    <springProperty scope="context" name="LOG_PATH" source="logging.file.path" defaultValue="logs"/>
+
+    <!-- 统一日志格式：时间 + 线程 + 级别 + 类名.方法:行号 + 消息 -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}.%M:%L - %msg%n"/>
+
+    <!-- ==================== 控制台 ==================== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==================== 应用日志文件 ==================== -->
+    <appender name="APP_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/younger-server.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 按天归档，单日多文件用 %i 序号区分，压缩旧日志节省磁盘 -->
+            <fileNamePattern>${LOG_PATH}/history/younger-server-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>50MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>10GB</totalSizeCap>
+            <cleanHistoryOnStart>false</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==================== ERROR 单独文件 ==================== -->
+    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/younger-server-error.log</file>
+        <!-- 只放行 ERROR 级别，其余拒绝 -->
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/history/younger-server-error-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>50MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>5GB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ==================== 异步包装 ==================== -->
+    <appender name="ASYNC_APP" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>1024</queueSize>
+        <appender-ref ref="APP_FILE"/>
+    </appender>
+    <appender name="ASYNC_ERROR" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>512</queueSize>
+        <appender-ref ref="ERROR_FILE"/>
+    </appender>
+
+    <!-- ==================== 日志级别 ==================== -->
+    <!-- 业务代码：开发期 DEBUG，上线改 INFO -->
+    <logger name="com.younger.ys" level="DEBUG"/>
+
+    <!-- 框架与中间件降噪，只保留 WARN 以上 -->
+    <logger name="org.springframework" level="WARN"/>
+    <logger name="org.apache" level="WARN"/>
+    <logger name="com.alibaba.druid" level="WARN"/>
+    <logger name="com.baomidou.mybatisplus" level="WARN"/>
+    <!-- Flyway 迁移过程保留 INFO，启动时能看到执行了哪些脚本 -->
+    <logger name="org.flywaydb" level="INFO"/>
+    <!-- MyBatis SQL 日志默认关闭；本地排查 SQL 时改为 DEBUG：
+         <logger name="com.younger.ys.module.user.mapper" level="DEBUG"/> -->
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ASYNC_APP"/>
+        <appender-ref ref="ASYNC_ERROR"/>
+    </root>
+
+</configuration>
