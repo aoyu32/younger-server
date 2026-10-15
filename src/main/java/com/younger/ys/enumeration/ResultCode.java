@@ -1,7 +1,7 @@
 package com.younger.ys.enumeration;
 
 /**
- * @ClassName：ResultCode
+ * @ClassName： ResultCode
  * @Author: aoyu
  * @Date: 2026-06-07 16:28
  * @Description: 返回状态码枚举

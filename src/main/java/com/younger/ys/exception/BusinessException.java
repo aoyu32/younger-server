@@ -4,8 +4,12 @@ import com.younger.ys.enumeration.ResultCode;
 import lombok.Getter;
 
 /**
- * 业务异常（自定义）
+ * @ClassName： BusinessException
+ * @Author: aoyu
+ * @Date: 2026-10-15 13:34
+ * @Description: 业务异常（自定义）
  */
+
 @Getter
 public class BusinessException extends RuntimeException {
 

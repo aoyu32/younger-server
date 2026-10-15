@@ -5,8 +5,12 @@ import com.younger.ys.enumeration.ResultCode;
 import java.io.Serializable;
 
 /**
- * 通用返回结果封装
+ * @ClassName： Result
+ * @Author: aoyu
+ * @Date: 2026-10-15 13:34
+ * @Description: 通用返回结果封装
  */
+
 public class Result<T> implements Serializable {
     private static final long serialVersionUID = 1L;
 

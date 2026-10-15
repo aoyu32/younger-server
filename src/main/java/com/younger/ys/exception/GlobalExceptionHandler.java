@@ -7,8 +7,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * 全局异常处理
+ * @ClassName： GlobalExceptionHandler
+ * @Author: aoyu
+ * @Date: 2026-10-15 13:34
+ * @Description: 全局异常处理
  */
+
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
