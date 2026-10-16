@@ -25,6 +25,7 @@
         <lombok.version>1.18.30</lombok.version>
         <knife4j.version>4.5.0</knife4j.version>
         <satoken.version>1.46.0</satoken.version>
+        <redisson.version>3.52.0</redisson.version>
     </properties>
 
     <dependencies>
@@ -106,16 +107,17 @@
             <version>${satoken.version}</version>
         </dependency>
 
-        <!-- Spring Data Redis -->
+        <!-- Spring Data Redis（Sa-Token 会话存储依赖它，连接工厂由 Redisson 接管） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
 
-        <!-- Lettuce 连接池 -->
+        <!-- Redisson（Redis 客户端与分布式能力：连接池、分布式锁、限流、延迟队列） -->
         <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-pool2</artifactId>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-boot-starter</artifactId>
+            <version>${redisson.version}</version>
         </dependency>
     </dependencies>
 
