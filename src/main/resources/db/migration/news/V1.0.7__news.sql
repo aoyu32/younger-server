@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for news
 -- ----------------------------
 CREATE TABLE `news`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `resource_id` bigint NOT NULL COMMENT '关联 resource.id',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标题',
   `author_id` bigint NOT NULL COMMENT '作者用户ID，关联 user_profile.id',
@@ -53,7 +53,7 @@ CREATE TABLE `news`  (
 -- Table structure for news_category
 -- ----------------------------
 CREATE TABLE `news_category`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类名称（如 AI资讯、技术前沿）',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类描述',
   `sort_order` int NULL DEFAULT 0 COMMENT '排序权重',
@@ -67,7 +67,7 @@ CREATE TABLE `news_category`  (
 -- Table structure for news_tag
 -- ----------------------------
 CREATE TABLE `news_tag`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标签名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签描述',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -79,7 +79,7 @@ CREATE TABLE `news_tag`  (
 -- Table structure for news_tag_rel
 -- ----------------------------
 CREATE TABLE `news_tag_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `news_id` bigint NOT NULL COMMENT '资讯ID，关联 news.id',
   `tag_id` bigint NOT NULL COMMENT '标签ID，关联 news_tag.id',
   PRIMARY KEY (`id`) USING BTREE,
@@ -91,7 +91,7 @@ CREATE TABLE `news_tag_rel`  (
 -- Table structure for news_image_rel
 -- ----------------------------
 CREATE TABLE `news_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `news_id` bigint NOT NULL COMMENT '资讯ID，关联 news.id',
   `image_id` bigint NOT NULL COMMENT '图片ID，关联 file_image.id',
   `purpose` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'COVER' COMMENT '关联目的：COVER-封面, ILLUSTRATION-插图',
@@ -106,7 +106,7 @@ CREATE TABLE `news_image_rel`  (
 -- Table structure for news_document_rel
 -- ----------------------------
 CREATE TABLE `news_document_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `news_id` bigint NOT NULL COMMENT '资讯ID，关联 news.id',
   `doc_file_id` bigint NOT NULL COMMENT '文档文件ID，关联 file_document.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'CONTENT' COMMENT '关联目的：CONTENT-正文, ATTACHMENT-附件',
@@ -121,7 +121,7 @@ CREATE TABLE `news_document_rel`  (
 -- Table structure for news_comment
 -- ----------------------------
 CREATE TABLE `news_comment`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `news_id` bigint NOT NULL COMMENT '资讯ID，关联 news.id',
   `user_id` bigint NOT NULL COMMENT '评论用户ID，关联 user_profile.id',
   `parent_id` bigint NULL DEFAULT NULL COMMENT '父评论ID，关联 news_comment.id',
@@ -142,7 +142,7 @@ CREATE TABLE `news_comment`  (
 -- Table structure for news_comment_image_rel
 -- ----------------------------
 CREATE TABLE `news_comment_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `comment_id` bigint NOT NULL COMMENT '评论ID，关联 news_comment.id',
   `image_id` bigint NOT NULL COMMENT '图片ID，关联 file_image.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,

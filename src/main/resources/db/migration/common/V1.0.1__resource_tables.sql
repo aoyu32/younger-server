@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for resource
 -- ----------------------------
 CREATE TABLE `resource`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键，全局唯一资源ID',
+  `id` bigint NOT NULL COMMENT '主键，全局唯一资源ID',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '资源名称',
   `category` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '资源分类：DESKTOP_APP, WEB_APP, AI_NEWS, VIDEO_COURSE, WEB_TOOL',
   `type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '付费类型：FREE, PAID, VIP',
@@ -38,7 +38,7 @@ CREATE TABLE `resource`  (
 -- Table structure for user_resource
 -- ----------------------------
 CREATE TABLE `user_resource`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `user_id` bigint NOT NULL COMMENT '用户ID，关联 user_profile.id',
   `resource_id` bigint NOT NULL COMMENT '资源ID，关联 resource.id',
   `purchase_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '购买时间',
@@ -53,7 +53,7 @@ CREATE TABLE `user_resource`  (
 -- Table structure for resource_permission
 -- ----------------------------
 CREATE TABLE `resource_permission`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `user_id` bigint NULL DEFAULT NULL COMMENT '用户ID（直接授权），关联 user_profile.id',
   `role_id` bigint NULL DEFAULT NULL COMMENT '角色ID（角色授权），关联 role.id',
   `resource_id` bigint NOT NULL COMMENT '资源ID，关联 resource.id',
@@ -72,7 +72,7 @@ CREATE TABLE `resource_permission`  (
 -- Table structure for resource_order
 -- ----------------------------
 CREATE TABLE `resource_order`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键，内部订单ID',
+  `id` bigint NOT NULL COMMENT '主键，内部订单ID',
   `order_no` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '订单号',
   `user_id` bigint NOT NULL COMMENT '下单用户ID，关联 user_profile.id',
   `total_price` decimal(10, 2) NOT NULL COMMENT '订单总金额',
@@ -94,7 +94,7 @@ CREATE TABLE `resource_order`  (
 -- Table structure for resource_order_item
 -- ----------------------------
 CREATE TABLE `resource_order_item`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `order_id` bigint NOT NULL COMMENT '订单ID，关联 resource_order.id',
   `resource_id` bigint NOT NULL COMMENT '购买的资源ID，关联 resource.id',
   `resource_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '资源名称快照',

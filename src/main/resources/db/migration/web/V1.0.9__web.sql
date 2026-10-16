@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for web
 -- ----------------------------
 CREATE TABLE `web`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `resource_id` bigint NOT NULL COMMENT '关联 resource.id',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '工具名称',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '工具描述（简短）',
@@ -43,7 +43,7 @@ CREATE TABLE `web`  (
 -- Table structure for web_category
 -- ----------------------------
 CREATE TABLE `web_category`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类名称（如格式转换、图片处理、文本工具）',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -59,7 +59,7 @@ CREATE TABLE `web_category`  (
 -- Table structure for web_tag
 -- ----------------------------
 CREATE TABLE `web_tag`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标签名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -73,7 +73,7 @@ CREATE TABLE `web_tag`  (
 -- Table structure for web_tag_rel
 -- ----------------------------
 CREATE TABLE `web_tag_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `web_id` bigint NOT NULL COMMENT '工具ID，关联 web.id',
   `tag_id` bigint NOT NULL COMMENT '标签ID，关联 web_tag.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -86,7 +86,7 @@ CREATE TABLE `web_tag_rel`  (
 -- Table structure for web_image_rel
 -- ----------------------------
 CREATE TABLE `web_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `web_id` bigint NOT NULL COMMENT '工具ID，关联 web.id',
   `image_id` bigint NOT NULL COMMENT '图片ID，关联 file_image.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'SCREENSHOT' COMMENT '关联目的：ICON-图标, SCREENSHOT-截图',
@@ -102,7 +102,7 @@ CREATE TABLE `web_image_rel`  (
 -- Table structure for web_document_rel
 -- ----------------------------
 CREATE TABLE `web_document_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `web_id` bigint NOT NULL COMMENT '工具ID，关联 web.id',
   `doc_file_id` bigint NOT NULL COMMENT '文档文件ID，关联 file_document.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MANUAL' COMMENT '关联目的：MANUAL-使用手册, FAQ-常见问题',

@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for user_profile
 -- ----------------------------
 CREATE TABLE `user_profile`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户唯一ID',
+  `id` bigint NOT NULL COMMENT '用户唯一ID',
   `nickname` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '昵称',
   `real_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '真实姓名',
   `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '头像URL',

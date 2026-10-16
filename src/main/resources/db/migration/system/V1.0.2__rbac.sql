@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for role
 -- ----------------------------
 CREATE TABLE `role`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `role_code` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色标识：ROLE_USER, ROLE_MEMBER, ROLE_ADMIN, ROLE_SUPER_ADMIN',
   `role_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '角色描述',
@@ -29,7 +29,7 @@ CREATE TABLE `role`  (
 -- Table structure for permission
 -- ----------------------------
 CREATE TABLE `permission`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `perm_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '权限标识：如 user:list, video:upload, resource:manage',
   `perm_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '权限名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '权限描述',
@@ -43,7 +43,7 @@ CREATE TABLE `permission`  (
 -- Table structure for user_role_rel
 -- ----------------------------
 CREATE TABLE `user_role_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `user_id` bigint NOT NULL COMMENT '用户ID，关联 user_profile.id',
   `role_id` bigint NOT NULL COMMENT '角色ID，关联 role.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '授予时间',
@@ -56,7 +56,7 @@ CREATE TABLE `user_role_rel`  (
 -- Table structure for role_permission_rel
 -- ----------------------------
 CREATE TABLE `role_permission_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `role_id` bigint NOT NULL COMMENT '角色ID，关联 role.id',
   `permission_id` bigint NOT NULL COMMENT '权限ID，关联 permission.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '授予时间',

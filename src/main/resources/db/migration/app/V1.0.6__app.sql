@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for app
 -- ----------------------------
 CREATE TABLE `app`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `resource_id` bigint NOT NULL COMMENT '关联 resource.id',
   `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '应用名称',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '应用描述（简短）',
@@ -58,7 +58,7 @@ CREATE TABLE `app`  (
 -- Table structure for app_category
 -- ----------------------------
 CREATE TABLE `app_category`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类名称（如系统工具、教学工具、AI工具）',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -74,7 +74,7 @@ CREATE TABLE `app_category`  (
 -- Table structure for app_tag
 -- ----------------------------
 CREATE TABLE `app_tag`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标签名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -88,7 +88,7 @@ CREATE TABLE `app_tag`  (
 -- Table structure for app_tag_rel
 -- ----------------------------
 CREATE TABLE `app_tag_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `app_id` bigint NOT NULL COMMENT '应用ID，关联 app.id',
   `tag_id` bigint NOT NULL COMMENT '标签ID，关联 app_tag.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -101,7 +101,7 @@ CREATE TABLE `app_tag_rel`  (
 -- Table structure for app_banner
 -- ----------------------------
 CREATE TABLE `app_banner`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `app_id` bigint NOT NULL COMMENT '应用ID，关联 app.id',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'Banner标题',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'Banner描述',
@@ -119,7 +119,7 @@ CREATE TABLE `app_banner`  (
 -- Table structure for app_pictorial
 -- ----------------------------
 CREATE TABLE `app_pictorial`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `app_id` bigint NOT NULL COMMENT '应用ID，关联 app.id',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '亮点标题',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '亮点描述',
@@ -136,7 +136,7 @@ CREATE TABLE `app_pictorial`  (
 -- Table structure for app_pictorial_image_rel
 -- ----------------------------
 CREATE TABLE `app_pictorial_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `pictorial_id` bigint NOT NULL COMMENT '亮点ID，关联 app_pictorial.id',
   `image_id` bigint NOT NULL COMMENT '图片ID，关联 file_image.id',
   `sort_order` int NULL DEFAULT 0 COMMENT '排序顺序',
@@ -150,7 +150,7 @@ CREATE TABLE `app_pictorial_image_rel`  (
 -- Table structure for app_file_rel
 -- ----------------------------
 CREATE TABLE `app_file_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `app_id` bigint NOT NULL COMMENT '应用ID，关联 app.id',
   `file_id` bigint NOT NULL COMMENT '安装包文件ID，关联 file_app.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INSTALLER' COMMENT '用途：INSTALLER-主安装包, PATCH-补丁包, OFFLINE_DATA-离线数据包, DEPENDENCY-依赖包',
@@ -165,7 +165,7 @@ CREATE TABLE `app_file_rel`  (
 -- Table structure for app_document_rel
 -- ----------------------------
 CREATE TABLE `app_document_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `app_id` bigint NOT NULL COMMENT '应用ID，关联 app.id',
   `doc_file_id` bigint NOT NULL COMMENT '文档文件ID，关联 file_document.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MANUAL' COMMENT '用途：MANUAL-使用手册, CHANGELOG-更新日志, FAQ-常见问题, API_DOC-接口文档',

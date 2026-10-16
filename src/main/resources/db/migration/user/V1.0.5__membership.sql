@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for membership_plan
 -- ----------------------------
 CREATE TABLE `membership_plan`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '套餐名称，如\"月度会员\"',
   `duration_days` int NOT NULL COMMENT '有效天数，如30/90/365',
   `original_price` decimal(10, 2) NOT NULL COMMENT '原价',
@@ -29,7 +29,7 @@ CREATE TABLE `membership_plan`  (
 -- Table structure for membership_order
 -- ----------------------------
 CREATE TABLE `membership_order`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `user_id` bigint NOT NULL COMMENT '用户ID，关联 user_profile.id',
   `plan_id` bigint NOT NULL COMMENT '套餐ID，关联 membership_plan.id',
   `price_paid` decimal(10, 2) NOT NULL COMMENT '实际支付金额',

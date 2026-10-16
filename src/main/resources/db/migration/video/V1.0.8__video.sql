@@ -14,7 +14,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for video
 -- ----------------------------
 CREATE TABLE `video`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `resource_id` bigint NOT NULL COMMENT '关联 resource.id',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '视频标题',
   `summary` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '视频摘要（列表展示用）',
@@ -58,7 +58,7 @@ CREATE TABLE `video`  (
 -- Table structure for video_category
 -- ----------------------------
 CREATE TABLE `video_category`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类名称（如 AI教程、前端开发）',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '分类描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -74,7 +74,7 @@ CREATE TABLE `video_category`  (
 -- Table structure for video_tag
 -- ----------------------------
 CREATE TABLE `video_tag`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标签名称',
   `description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签描述',
   `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图标（CSS类名或图片URL）',
@@ -88,7 +88,7 @@ CREATE TABLE `video_tag`  (
 -- Table structure for video_tag_rel
 -- ----------------------------
 CREATE TABLE `video_tag_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `video_id` bigint NOT NULL COMMENT '视频ID，关联 video.id',
   `tag_id` bigint NOT NULL COMMENT '标签ID，关联 video_tag.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -102,7 +102,7 @@ CREATE TABLE `video_tag_rel`  (
 -- Table structure for video_cover_image_rel
 -- ----------------------------
 CREATE TABLE `video_cover_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `video_id` bigint NOT NULL COMMENT '视频ID，关联 video.id',
   `image_id` bigint NOT NULL COMMENT '封面图片ID，关联 file_image.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -116,7 +116,7 @@ CREATE TABLE `video_cover_image_rel`  (
 -- Table structure for video_file_rel
 -- ----------------------------
 CREATE TABLE `video_file_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `video_id` bigint NOT NULL COMMENT '视频ID，关联 video.id',
   `file_id` bigint NOT NULL COMMENT '视频文件ID，关联 file_video.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'MAIN' COMMENT '关联目的：MAIN-主视频, PREVIEW-预览片段, SUBTITLE-字幕',
@@ -131,7 +131,7 @@ CREATE TABLE `video_file_rel`  (
 -- Table structure for video_document_rel
 -- ----------------------------
 CREATE TABLE `video_document_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `video_id` bigint NOT NULL COMMENT '视频ID，关联 video.id',
   `doc_file_id` bigint NOT NULL COMMENT '文档文件ID，关联 file_document.id',
   `purpose` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'INTRODUCTION' COMMENT '关联目的：INTRODUCTION-视频介绍, SCRIPT-视频脚本, SUBTITLE-字幕文件',
@@ -146,7 +146,7 @@ CREATE TABLE `video_document_rel`  (
 -- Table structure for video_comment
 -- ----------------------------
 CREATE TABLE `video_comment`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `video_id` bigint NOT NULL COMMENT '视频ID，关联 video.id',
   `user_id` bigint NOT NULL COMMENT '评论用户ID，关联 user_profile.id',
   `parent_id` bigint NULL DEFAULT NULL COMMENT '父评论ID，支持回复，关联 video_comment.id',
@@ -167,7 +167,7 @@ CREATE TABLE `video_comment`  (
 -- Table structure for video_comment_image_rel
 -- ----------------------------
 CREATE TABLE `video_comment_image_rel`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `comment_id` bigint NOT NULL COMMENT '评论ID，关联 video_comment.id',
   `image_id` bigint NOT NULL COMMENT '图片ID，关联 file_image.id',
   `created_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -181,7 +181,7 @@ CREATE TABLE `video_comment_image_rel`  (
 -- Table structure for video_course
 -- ----------------------------
 CREATE TABLE `video_course`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `resource_id` bigint NOT NULL COMMENT '关联 resource.id，承载整课收费',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '课程标题',
   `sub_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '副标题/宣传语',
@@ -219,7 +219,7 @@ CREATE TABLE `video_course`  (
 -- Table structure for video_chapter
 -- ----------------------------
 CREATE TABLE `video_chapter`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `course_id` bigint NOT NULL COMMENT '关联 video_course.id',
   `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '章节名，如\"第一章 基础入门\"',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '章节描述',
@@ -236,7 +236,7 @@ CREATE TABLE `video_chapter`  (
 -- Table structure for video_course_item
 -- ----------------------------
 CREATE TABLE `video_course_item`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `id` bigint NOT NULL COMMENT '主键',
   `chapter_id` bigint NOT NULL COMMENT '关联 video_chapter.id',
   `video_id` bigint NOT NULL COMMENT '关联 video.id',
   `sort_order` int NOT NULL DEFAULT 0 COMMENT '章节内排序，即\"第几集\"',
