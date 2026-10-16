@@ -17,14 +17,14 @@ import org.springframework.context.annotation.Configuration;
 public class MybatisPlusConfig {
 
     /**
-     * 注册 MyBatis-Plus 拦截器链；不注册时分页查询不会拼接 LIMIT，会退化为全量查询。
+     * 注册 MyBatis-Plus 拦截器链。
      *
-     * @return 拦截器实例，当前包含 MySQL 分页插件
+     * @return 拦截器实例
      */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
-        // 指定 MySQL 方言，由插件自动生成分页 LIMIT 与 COUNT 语句
+        // 指定 MySQL 方言
         interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
         return interceptor;
     }

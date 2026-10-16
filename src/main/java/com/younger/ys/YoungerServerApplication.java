@@ -1,5 +1,6 @@
 package com.younger.ys;
 
+import org.apache.ibatis.annotations.Mapper;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -12,8 +13,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 
 @SpringBootApplication
-// 扫描 com.younger.ys 包下所有 @Mapper 接口，新增业务模块无需重复配置扫描路径
-@MapperScan("com.younger.ys")
+@MapperScan(basePackages = "com.younger.ys", annotationClass = Mapper.class)
 public class YoungerServerApplication {
 
     /**
