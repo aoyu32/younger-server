@@ -25,6 +25,9 @@ public class SaTokenConfig implements WebMvcConfigurer {
             "/auth/register",
             "/auth/captcha",
             "/auth/sms",
+            // 行为验证码（aj-captcha 前端组件协议端点）
+            "/captcha/generate",
+            "/captcha/check",
             // 接口文档
             "/doc.html",
             "/webjars/**",

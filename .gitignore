@@ -33,4 +33,7 @@ build/
 ### VS Code ###
 .vscode/
 
+### OpenCode / 本机不入库 ###
 .opencode/
+docs/
+sql/

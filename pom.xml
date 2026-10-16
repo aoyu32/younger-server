@@ -26,6 +26,7 @@
         <knife4j.version>4.5.0</knife4j.version>
         <satoken.version>1.46.0</satoken.version>
         <redisson.version>3.52.0</redisson.version>
+        <aj-captcha.version>1.4.0</aj-captcha.version>
     </properties>
 
     <dependencies>
@@ -118,6 +119,19 @@
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>
             <version>${redisson.version}</version>
+        </dependency>
+        <!-- AJ-Captcha 行为验证码核心库（滑块拼图 / 文字点选，自带默认图片素材） -->
+        <dependency>
+            <groupId>com.anji-plus</groupId>
+            <artifactId>captcha</artifactId>
+            <version>${aj-captcha.version}</version>
+        </dependency>
+
+        <!-- AJ-Captcha Spring 配置类（属性绑定与参数扁平化；Boot 3 无自动装配入口，由 AjCaptchaConfig 显式装配） -->
+        <dependency>
+            <groupId>com.anji-plus</groupId>
+            <artifactId>captcha-spring-boot-starter</artifactId>
+            <version>${aj-captcha.version}</version>
         </dependency>
     </dependencies>
 
