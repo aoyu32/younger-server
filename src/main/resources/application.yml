@@ -65,8 +65,35 @@ mybatis-plus:
     map-underscore-to-camel-case: true
   global-config:
     db-config:
-      # 所有表主键均为 BIGINT AUTO_INCREMENT，统一走数据库自增
-      id-type: auto
+      # 主键统一由 MP 雪花算法生成（IdType.ASSIGN_ID）
+      id-type: assign_id
+      # 全局逻辑删除：实体含 deleted 字段即生效，删除位写删除时刻的 Unix 秒时间戳
+      logic-delete-field: deleted
+      logic-delete-value: UNIX_TIMESTAMP()
+      logic-not-delete-value: 0
+
+sa-token:
+  # token 名称（同时作为 cookie 名称）
+  token-name: Authorization
+  # token 前缀
+  token-prefix: Bearer
+  # token 有效期（秒）：30 天
+  timeout: 2592000
+  # token 闲置超时（秒）：7 天无操作即失效
+  active-timeout: 604800
+  # 允许同一账号多端同时在线
+  is-concurrent: true
+  # 多端登录各自独立 token
+  is-share: false
+  # token 风格
+  token-style: uuid
+  # 关闭 cookie 读取
+  is-read-cookie: false
+  # 允许从 header 读取 token
+  is-read-header: true
+  # 是否打印操作日志
+  is-log: false
+
 springdoc:
   api-docs:
     enabled: true
@@ -90,10 +117,6 @@ aj:
     req-get-minute-limit: 30
     req-check-minute-limit: 70
     req-verify-minute-limit: 80
-
-jwt:
-  secret: 32565153813399832160925@bitsetupcreatebyaoyuopfdsjklsdfjsllfdjkfsdfaljhkdsfdsfsd
-  expiration: 7d
 
 logging:
   level:
