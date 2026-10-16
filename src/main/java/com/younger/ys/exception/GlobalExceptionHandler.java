@@ -1,5 +1,9 @@
 package com.younger.ys.exception;
 
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
+import cn.dev33.satoken.exception.NotRoleException;
+import cn.dev33.satoken.exception.SaTokenException;
 import com.younger.ys.enumeration.ResultCode;
 import com.younger.ys.result.Result;
 import lombok.extern.slf4j.Slf4j;
@@ -36,10 +40,9 @@ public class GlobalExceptionHandler {
 
 	/**
 	 * 参数校验异常处理（@Valid 标注的 @RequestBody 入参校验失败）。
-	 * 业务拒绝类错误按 WARN 记录；message 取首条错误信息，字段级明细放入 data。
 	 *
 	 * @param e 参数校验异常
-	 * @return 400 参数错误响应，data 为「字段名 → 错误信息」映射
+	 * @return 参数错误响应
 	 */
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public Result<Map<String, String>> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
@@ -82,6 +85,30 @@ public class GlobalExceptionHandler {
 	private Map<String, String> toFieldErrorMap(List<FieldError> fieldErrors) {
 		return fieldErrors.stream()
 				.collect(Collectors.toMap(FieldError::getField, FieldError::getDefaultMessage, (a, b) -> a, LinkedHashMap::new));
+	}
+
+	/**
+	 * 未登录异常处理，返回 401。
+	 *
+	 * @param e 未登录异常
+	 * @return 未登录响应
+	 */
+	@ExceptionHandler(NotLoginException.class)
+	public Result<?> handleNotLoginException(NotLoginException e) {
+		log.warn("未登录访问：{}", e.getMessage());
+		return Result.fail(ResultCode.UNAUTHORIZED, e.getMessage());
+	}
+
+	/**
+	 * 权限校验异常处理，返回 403。
+	 *
+	 * @param e 权限校验异常
+	 * @return 无权限响应
+	 */
+	@ExceptionHandler({NotPermissionException.class, NotRoleException.class})
+	public Result<?> handleNotPermissionException(SaTokenException e) {
+		log.warn("权限校验失败：{}", e.getMessage());
+		return Result.fail(ResultCode.FORBIDDEN, e.getMessage());
 	}
 
 	/**
