@@ -9,7 +9,10 @@ package com.younger.ys.enumeration;
 public enum ResultCode {
 
     SUCCESS(200, "success"),
-    ERROR(500, "error");
+    ERROR(500, "error"),
+    PARAM_ERROR(400, "参数校验失败"),
+    UNAUTHORIZED(401, "未登录或登录已失效"),
+    FORBIDDEN(403, "无权限访问");
 
     private final int code;
     private final String defaultMessage;
