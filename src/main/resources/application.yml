@@ -118,12 +118,12 @@ logging:
   level:
     org.springframework.ai.chat.client.advisor: debug
 
-minio:
-  endpoint: http://localhost:9000
-  access-key: minioadmin
-  secret-key: minioadmin
-  bucket-name: bit-setup
-  secure: false
+storage:
+  # 适配器类型（minio；换厂商时新增对应实现与条件装配）
+  type: minio
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: younger
 
-ip:
-  ip_platform: https://whois.pconline.com.cn/ipJson.jsp
