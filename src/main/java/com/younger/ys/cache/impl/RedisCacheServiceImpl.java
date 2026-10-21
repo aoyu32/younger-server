@@ -1,6 +1,7 @@
 package com.younger.ys.cache.impl;
 
 import com.younger.ys.cache.CacheService;
+import com.younger.ys.constant.CacheConstant;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -56,8 +57,8 @@ public class RedisCacheServiceImpl implements CacheService {
     @Override
     public void put(String key, Object value, Duration ttl) {
         validateKey(key);
-        Objects.requireNonNull(value, "缓存值不可为空");
-        Objects.requireNonNull(ttl, "过期时间不可为空");
+        Objects.requireNonNull(value, CacheConstant.MSG_CACHE_VALUE_BLANK);
+        Objects.requireNonNull(ttl, CacheConstant.MSG_TTL_BLANK);
         try {
             redisTemplate.opsForValue().set(key, value, ttl);
         } catch (DataAccessException e) {
@@ -76,8 +77,8 @@ public class RedisCacheServiceImpl implements CacheService {
     @Override
     public Boolean putIfAbsent(String key, Object value, Duration ttl) {
         validateKey(key);
-        Objects.requireNonNull(value, "缓存值不可为空");
-        Objects.requireNonNull(ttl, "过期时间不可为空");
+        Objects.requireNonNull(value, CacheConstant.MSG_CACHE_VALUE_BLANK);
+        Objects.requireNonNull(ttl, CacheConstant.MSG_TTL_BLANK);
         try {
             return redisTemplate.opsForValue().setIfAbsent(key, value, ttl);
         } catch (DataAccessException e) {
@@ -97,9 +98,9 @@ public class RedisCacheServiceImpl implements CacheService {
     @Override
     public Long increment(String key, long delta, Duration ttl) {
         validateKey(key);
-        Objects.requireNonNull(ttl, "过期时间不可为空");
+        Objects.requireNonNull(ttl, CacheConstant.MSG_TTL_BLANK);
         if (delta == 0) {
-            throw new IllegalArgumentException("计数步长不可为 0");
+            throw new IllegalArgumentException(CacheConstant.MSG_DELTA_ILLEGAL);
         }
         try {
             Long value = redisTemplate.opsForValue().increment(key, delta);
@@ -168,7 +169,7 @@ public class RedisCacheServiceImpl implements CacheService {
 
     private static void validateKey(String key) {
         if (key == null || key.isBlank()) {
-            throw new IllegalArgumentException("缓存键不可为空");
+            throw new IllegalArgumentException(CacheConstant.MSG_CACHE_KEY_BLANK);
         }
     }
 }
