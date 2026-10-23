@@ -7,11 +7,13 @@ import cn.dev33.satoken.exception.SaTokenException;
 import com.younger.ys.enumeration.ResultCode;
 import com.younger.ys.result.Result;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -109,6 +111,18 @@ public class GlobalExceptionHandler {
 	public Result<?> handleNotPermissionException(SaTokenException e) {
 		log.warn("权限校验失败：{}", e.getMessage());
 		return Result.fail(ResultCode.FORBIDDEN, e.getMessage());
+	}
+
+	/**
+	 * 静态资源不存在处理，避免浏览器自动请求 favicon.ico 等资源时被兜底异常按系统错误记录。
+	 *
+	 * @param e 静态资源不存在异常
+	 * @return 404 空响应
+	 */
+	@ExceptionHandler(NoResourceFoundException.class)
+	public ResponseEntity<Void> handleNoResourceFoundException(NoResourceFoundException e) {
+		log.debug("静态资源不存在：{}", e.getResourcePath());
+		return ResponseEntity.notFound().build();
 	}
 
 	/**
