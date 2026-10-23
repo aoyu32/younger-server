@@ -5,7 +5,7 @@ import com.anji.captcha.properties.AjCaptchaProperties;
 import com.anji.captcha.service.CaptchaCacheService;
 import com.anji.captcha.service.CaptchaService;
 import com.anji.captcha.service.impl.CaptchaServiceFactory;
-import com.younger.ys.module.captcha.service.RedisCaptchaCacheServiceImpl;
+import com.younger.ys.module.captcha.service.impl.RedisCaptchaCacheServiceImpl;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
