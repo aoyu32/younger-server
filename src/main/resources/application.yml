@@ -51,8 +51,6 @@ spring:
     out-of-order: false
     # 注意：不开启 baseline-on-migrate。younger 库结构已完全由 V1.0.0~V1.0.9 接管，
     # 历史表丢失时应直接报错让人工介入，而不是自动打基线导致 V1.0.1+ 被当成新迁移重复执行
-knife4j:
-  enable: true
 mybatis-plus:
   # Mapper XML 位置（MyBatis-Plus 默认值，显式声明便于维护）
   mapper-locations: classpath*:/mapper/**/*.xml
@@ -90,6 +88,8 @@ sa-token:
   # 是否打印操作日志
   is-log: false
 
+knife4j:
+  enable: true
 springdoc:
   api-docs:
     enabled: true
